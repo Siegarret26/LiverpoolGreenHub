@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liverpool Green Hub – Community Sustainability Centre</title>
+<meta name="description" content="Liverpool Green Hub is a community sustainability centre in Liverpool NSW offering workshops, a café, community garden, and the Green Points Rewards Program.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --eco-green: #2D5016;
+  --eco-light: #7CB342;
+  --eco-sage: #8D9B6A;
+  --eco-cream: #F5F1E8;
+  --white: #FFFFFF;
+  --gray-100: #F3F4F6;
+  --gray-800: #1F2937;
+  --bg: #FFFFFF;
+  --bg-alt: #F5F1E8;
+  --bg-card: #FFFFFF;
+  --text: #1F2937;
+  --text-muted: #6B7280;
+  --border: #E5E7EB;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-hover: 0 8px 30px rgba(0,0,0,0.18);
+  --nav-bg: rgba(255,255,255,0.96);
+}
+[data-theme="dark"] {
+  --bg: #0f1a0a;
+  --bg-alt: #141f0e;
+  --bg-card: #1a2810;
+  --text: #F0F4EB;
+  --text-muted: #9CA3AF;
+  --border: #2d3d20;
+  --shadow: 0 4px 20px rgba(0,0,0,0.5);
+  --shadow-hover: 0 8px 30px rgba(0,0,0,0.7);
+  --nav-bg: rgba(15,26,10,0.97);
+  --eco-cream: #1a2810;
+  --gray-100: #141f0e;
+  --bg-card: #1e2d14;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); transition:background .3s,color .3s; overflow-x:hidden; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  background:var(--nav-bg); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border); transition:all .3s;
+}
+.nav-inner {
+  max-width:1240px; margin:0 auto; padding:0 24px;
+  display:flex; align-items:center; justify-content:space-between; height:68px;
+}
+.logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.logo-icon { width:40px; height:40px; border-radius:10px; overflow:hidden; }
+.logo-icon img { width:100%; height:100%; object-fit:cover; }
+.logo-text { font-weight:800; font-size:16px; color:var(--eco-green); line-height:1.2; }
+.logo-sub { font-size:11px; color:var(--text-muted); font-weight:400; }
+.nav-links { display:flex; align-items:center; gap:2px; }
+.nav-links a { padding:8px 13px; border-radius:8px; text-decoration:none; font-size:14px; font-weight:500; color:var(--text); transition:all .2s; }
+.nav-links a:hover, .nav-links a.active { background:var(--eco-green); color:#fff; }
+.nav-actions { display:flex; align-items:center; gap:10px; }
+.dark-toggle { width:40px; height:40px; border-radius:10px; border:1px solid var(--border); background:var(--bg-card); cursor:pointer; font-size:17px; display:flex; align-items:center; justify-content:center; transition:all .2s; }
+.dark-toggle:hover { background:var(--eco-green); border-color:var(--eco-green); }
+.btn-nav { padding:9px 20px; background:var(--eco-green); color:#fff; border:none; border-radius:8px; font-size:14px; font-weight:600; cursor:pointer; transition:all .2s; text-decoration:none; }
+.btn-nav:hover { background:var(--eco-light); transform:translateY(-1px); }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; }
+.hamburger span { width:24px; height:2px; background:var(--text); border-radius:2px; transition:all .3s; }
+.mobile-menu { display:none; position:fixed; top:68px; left:0; right:0; bottom:0; background:var(--bg); z-index:999; padding:24px; overflow-y:auto; flex-direction:column; gap:8px; }
+.mobile-menu.open { display:flex; }
+.mobile-menu a { padding:14px 16px; border-radius:10px; text-decoration:none; font-size:16px; font-weight:500; color:var(--text); border:1px solid var(--border); transition:all .2s; }
+.mobile-menu a:hover { background:var(--eco-green); color:#fff; border-color:var(--eco-green); }
+
+/* PAGES */
+.page { display:none; padding-top:68px; }
+.page.active { display:block; }
+
+/* BUTTONS */
+.btn { display:inline-flex; align-items:center; gap:8px; padding:14px 28px; border-radius:10px; font-size:16px; font-weight:600; cursor:pointer; border:none; text-decoration:none; transition:all .25s; }
+.btn-primary { background:var(--eco-green); color:#fff; }
+.btn-primary:hover { background:var(--eco-light); transform:translateY(-2px); box-shadow:0 8px 25px rgba(45,80,22,.35); }
+.btn-secondary { background:transparent; color:var(--eco-green); border:2px solid var(--eco-green); }
+.btn-secondary:hover { background:var(--eco-green); color:#fff; transform:translateY(-2px); }
+.btn-white { background:#fff; color:var(--eco-green); }
+.btn-white:hover { background:var(--eco-cream); transform:translateY(-2px); }
+.btn-sm { padding:10px 20px; font-size:14px; }
+
+/* LAYOUT */
+.section { padding:80px 24px; max-width:1240px; margin:0 auto; }
+.section-full { padding:80px 24px; }
+.section-title { font-size:36px; font-weight:700; color:var(--text); margin-bottom:12px; }
+.section-sub { font-size:18px; color:var(--text-muted); margin-bottom:48px; max-width:600px; }
+.centered { text-align:center; }
+.centered .section-sub { margin:0 auto 48px; }
+.label { display:inline-block; padding:6px 14px; background:rgba(45,80,22,.1); color:var(--eco-green); border-radius:20px; font-size:12px; font-weight:700; margin-bottom:16px; letter-spacing:.8px; text-transform:uppercase; }
+
+/* HERO */
+.hero { position:relative; min-height:90vh; display:flex; align-items:center; overflow:hidden; background:#0f1a0a; }
+.hero-bg-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.45; }
+.hero-overlay { position:absolute; inset:0; background:linear-gradient(100deg, rgba(15,26,10,.92) 0%, rgba(15,26,10,.7) 55%, rgba(45,80,22,.3) 100%); }
+.hero-content { position:relative; z-index:2; max-width:1240px; margin:0 auto; padding:80px 24px; }
+.hero h1 { font-size:clamp(42px,6vw,76px); font-weight:800; color:#fff; line-height:1.08; margin-bottom:24px; }
+.hero h1 span { color:#A5D6A7; }
+.hero p { font-size:20px; color:rgba(255,255,255,.82); max-width:560px; margin-bottom:40px; line-height:1.75; }
+.hero-btns { display:flex; gap:16px; flex-wrap:wrap; }
+.hero-stats { display:flex; gap:48px; margin-top:64px; flex-wrap:wrap; }
+.hero-stat-num { font-size:34px; font-weight:800; color:#A5D6A7; }
+.hero-stat-label { font-size:13px; color:rgba(255,255,255,.65); margin-top:2px; }
+
+/* ABOUT PREVIEW */
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+.about-img { border-radius:20px; overflow:hidden; height:480px; }
+.about-img img { width:100%; height:100%; object-fit:cover; }
+.about-text p { color:var(--text-muted); line-height:1.85; margin-bottom:16px; font-size:16px; }
+
+/* FEATURES */
+.cards-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:20px; }
+.feature-card { padding:28px 20px; background:var(--bg-card); border-radius:16px; border:1px solid var(--border); text-align:center; transition:all .3s; box-shadow:var(--shadow); }
+.feature-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); border-color:var(--eco-green); }
+.card-icon { width:64px; height:64px; border-radius:14px; background:rgba(45,80,22,.1); display:flex; align-items:center; justify-content:center; font-size:28px; margin:0 auto 16px; transition:all .3s; }
+.feature-card:hover .card-icon { background:var(--eco-green); transform:scale(1.1); }
+.feature-card h3 { font-size:14px; font-weight:700; margin-bottom:10px; }
+.feature-card p { font-size:13px; color:var(--text-muted); line-height:1.6; }
+
+/* STATS */
+.stats-bg { background:var(--eco-green); }
+.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); max-width:1240px; margin:0 auto; }
+.stat-item { padding:52px 32px; text-align:center; border-right:1px solid rgba(255,255,255,.15); }
+.stat-item:last-child { border-right:none; }
+.stat-num { font-size:52px; font-weight:800; color:#A5D6A7; display:block; line-height:1; }
+.stat-label { font-size:15px; color:rgba(255,255,255,.75); margin-top:8px; }
+
+/* SERVICE CARDS */
+.cards-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+.service-card { background:var(--bg-card); border-radius:18px; overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--border); transition:all .3s; }
+.service-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); }
+.service-img { height:220px; overflow:hidden; position:relative; }
+.service-img img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+.service-card:hover .service-img img { transform:scale(1.06); }
+.service-img-overlay { position:absolute; inset:0; background:rgba(45,80,22,.75); display:flex; align-items:center; justify-content:center; opacity:0; transition:.3s; font-size:15px; font-weight:700; color:#fff; }
+.service-card:hover .service-img-overlay { opacity:1; }
+.service-body { padding:24px; }
+.service-body h3 { font-size:18px; font-weight:700; margin-bottom:10px; }
+.service-body p { font-size:14px; color:var(--text-muted); line-height:1.75; margin-bottom:16px; }
+.link-green { color:var(--eco-green); font-weight:600; text-decoration:none; font-size:14px; }
+.link-green:hover { color:var(--eco-light); }
+
+/* EVENT CARDS */
+.cards-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+.event-card { background:var(--bg-card); border-radius:16px; overflow:hidden; border:1px solid var(--border); box-shadow:var(--shadow); transition:all .3s; display:flex; }
+.event-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-hover); }
+.event-img { width:120px; flex-shrink:0; overflow:hidden; }
+.event-img img { width:100%; height:100%; object-fit:cover; }
+.event-date-badge { position:absolute; top:12px; left:12px; background:var(--eco-green); color:#fff; border-radius:8px; padding:6px 10px; text-align:center; }
+.event-date-badge .em { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; opacity:.8; }
+.event-date-badge .ed { font-size:24px; font-weight:800; line-height:1; }
+.event-img-wrap { position:relative; width:120px; flex-shrink:0; }
+.event-body { padding:20px; flex:1; }
+.event-tag { font-size:11px; font-weight:700; color:var(--eco-light); text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+.event-body h3 { font-size:16px; font-weight:700; margin-bottom:8px; }
+.event-meta { display:flex; gap:12px; font-size:13px; color:var(--text-muted); margin-bottom:12px; flex-wrap:wrap; }
+.event-price { font-size:20px; font-weight:800; color:var(--eco-green); margin-bottom:14px; }
+
+/* TESTIMONIALS */
+.testimonial-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.testimonial-card { background:var(--bg-card); border-radius:16px; padding:28px; border:1px solid var(--border); box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.testimonial-card::before { content:'"'; font-size:100px; color:var(--eco-green); opacity:.08; position:absolute; top:0; left:16px; font-family:Georgia; line-height:1; }
+.stars { color:#F59E0B; font-size:16px; margin-bottom:14px; }
+.testimonial-card p { font-size:15px; line-height:1.75; color:var(--text-muted); margin-bottom:20px; font-style:italic; }
+.reviewer { display:flex; align-items:center; gap:12px; }
+.reviewer-avatar { width:44px; height:44px; border-radius:50%; overflow:hidden; flex-shrink:0; }
+.reviewer-avatar img { width:100%; height:100%; object-fit:cover; }
+.reviewer-name { font-weight:700; font-size:14px; }
+.reviewer-role { font-size:12px; color:var(--text-muted); }
+
+/* CTA */
+.cta-section { position:relative; overflow:hidden; }
+.cta-bg { position:absolute; inset:0; }
+.cta-bg img { width:100%; height:100%; object-fit:cover; }
+.cta-overlay { position:absolute; inset:0; background:linear-gradient(135deg,rgba(45,80,22,.93),rgba(15,26,10,.95)); }
+.cta-content { position:relative; z-index:2; padding:100px 24px; text-align:center; }
+.cta-content h2 { font-size:46px; font-weight:800; color:#fff; margin-bottom:16px; }
+.cta-content p { font-size:18px; color:rgba(255,255,255,.8); margin-bottom:40px; }
+.cta-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+/* FOOTER */
+footer { background:#0a1206; color:rgba(255,255,255,.7); padding:64px 24px 32px; }
+.footer-inner { max-width:1240px; margin:0 auto; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+.footer-brand p { font-size:14px; line-height:1.8; margin:16px 0; }
+.footer-col h4 { font-size:13px; font-weight:700; color:#fff; margin-bottom:16px; text-transform:uppercase; letter-spacing:.8px; }
+.footer-col a { display:block; font-size:14px; color:rgba(255,255,255,.55); text-decoration:none; margin-bottom:10px; transition:color .2s; }
+.footer-col a:hover { color:var(--eco-light); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,.1); padding-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:13px; }
+.footer-socials { display:flex; gap:10px; }
+.footer-socials a { width:36px; height:36px; border-radius:8px; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:16px; transition:all .2s; }
+.footer-socials a:hover { background:var(--eco-green); }
+.newsletter-row { display:flex; gap:8px; margin-top:14px; }
+.newsletter-row input { flex:1; padding:10px 14px; border-radius:8px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.07); color:#fff; font-size:14px; outline:none; }
+.newsletter-row input::placeholder { color:rgba(255,255,255,.35); }
+.newsletter-row button { padding:10px 16px; background:var(--eco-light); color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; font-size:14px; white-space:nowrap; }
+
+/* PAGE HERO */
+.page-hero { position:relative; overflow:hidden; min-height:340px; display:flex; align-items:center; }
+.page-hero-bg { position:absolute; inset:0; }
+.page-hero-bg img { width:100%; height:100%; object-fit:cover; }
+.page-hero-overlay { position:absolute; inset:0; background:linear-gradient(135deg,rgba(15,26,10,.88),rgba(45,80,22,.75)); }
+.page-hero-content { position:relative; z-index:2; max-width:1240px; margin:0 auto; padding:80px 24px; }
+.page-hero h1 { font-size:52px; font-weight:800; color:#fff; margin-bottom:12px; }
+.page-hero p { font-size:19px; color:rgba(255,255,255,.8); max-width:600px; }
+
+/* SERVICES PAGE */
+.service-section { padding:64px 0; border-bottom:1px solid var(--border); }
+.service-section:last-child { border-bottom:none; }
+.service-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+.service-big-img { border-radius:20px; overflow:hidden; height:380px; }
+.service-big-img img { width:100%; height:100%; object-fit:cover; }
+.workshop-list { display:flex; flex-direction:column; gap:16px; margin-top:24px; }
+.workshop-item { display:flex; gap:16px; align-items:flex-start; padding:18px; background:var(--bg-alt); border-radius:12px; border:1px solid var(--border); }
+.workshop-item .wi-icon { font-size:26px; flex-shrink:0; margin-top:2px; }
+.workshop-item h4 { font-weight:700; margin-bottom:4px; font-size:15px; }
+.workshop-item p { font-size:13px; color:var(--text-muted); line-height:1.6; }
+.menu-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:16px; }
+.menu-item { padding:16px; background:var(--bg-alt); border-radius:12px; display:flex; align-items:center; gap:12px; border:1px solid var(--border); }
+.menu-item .mi-icon { font-size:24px; }
+.menu-item h4 { font-size:14px; font-weight:700; }
+.menu-item p { font-size:12px; color:var(--text-muted); }
+.points-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+.points-card { padding:20px; background:var(--bg-alt); border-radius:12px; text-align:center; border:1px solid var(--border); }
+.points-card .pc-icon { font-size:30px; margin-bottom:10px; }
+.points-card h4 { font-size:14px; font-weight:700; margin-bottom:6px; }
+.points-card p { font-size:12px; color:var(--text-muted); }
+.hours-grid { display:grid; gap:8px; }
+.hours-row { display:flex; justify-content:space-between; padding:12px 16px; background:var(--bg-alt); border-radius:8px; font-size:14px; border:1px solid var(--border); }
+.hours-row span:last-child { font-weight:700; color:var(--eco-green); }
+
+/* BOOKINGS */
+.booking-steps { display:flex; gap:0; margin-bottom:48px; border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+.booking-step { flex:1; padding:20px; text-align:center; cursor:pointer; background:var(--bg-card); border-right:1px solid var(--border); transition:all .2s; }
+.booking-step:last-child { border-right:none; }
+.booking-step.active { background:var(--eco-green); color:#fff; }
+.booking-step .step-num { font-size:22px; font-weight:800; margin-bottom:4px; }
+.booking-step .step-label { font-size:12px; opacity:.8; }
+.ws-card { background:var(--bg-card); border-radius:14px; padding:20px; border:2px solid var(--border); cursor:pointer; transition:all .2s; display:flex; gap:14px; align-items:flex-start; }
+.ws-card:hover { border-color:var(--eco-light); }
+.ws-card.selected { border-color:var(--eco-green); background:rgba(45,80,22,.06); }
+.ws-img { width:72px; height:72px; border-radius:10px; overflow:hidden; flex-shrink:0; }
+.ws-img img { width:100%; height:100%; object-fit:cover; }
+.ws-info h3 { font-size:15px; font-weight:700; margin-bottom:5px; }
+.ws-info p { font-size:12px; color:var(--text-muted); margin-bottom:10px; line-height:1.5; }
+.ws-meta { display:flex; gap:8px; flex-wrap:wrap; }
+.ws-tag { font-size:11px; padding:3px 9px; border-radius:20px; font-weight:600; }
+.ws-price { background:rgba(45,80,22,.1); color:var(--eco-green); }
+.ws-dur { background:var(--gray-100); color:var(--text-muted); }
+.ws-diff { background:rgba(124,179,66,.15); color:var(--eco-light); }
+.workshop-select-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.calendar-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin:20px 0; }
+.cal-header { text-align:center; font-size:11px; font-weight:700; color:var(--text-muted); padding:8px 4px; }
+.cal-day { aspect-ratio:1; display:flex; align-items:center; justify-content:center; border-radius:8px; font-size:14px; cursor:pointer; transition:all .2s; border:1px solid transparent; font-weight:500; }
+.cal-day.available { border-color:var(--eco-light); color:var(--eco-green); background:rgba(124,179,66,.08); }
+.cal-day.available:hover,.cal-day.selected { background:var(--eco-green); color:#fff; border-color:var(--eco-green); }
+.cal-day.past { color:var(--text-muted); opacity:.35; cursor:not-allowed; }
+.cal-day.empty { border:none; cursor:default; }
+.time-slots { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.time-slot { padding:9px 16px; border-radius:8px; border:1.5px solid var(--border); cursor:pointer; font-size:14px; font-weight:600; transition:all .2s; background:var(--bg-card); }
+.time-slot.available { border-color:var(--eco-light); color:var(--eco-green); }
+.time-slot.selected { background:var(--eco-green); color:#fff; border-color:var(--eco-green); }
+.time-slot.full { opacity:.38; cursor:not-allowed; }
+.form-group { margin-bottom:18px; }
+.form-group label { display:block; font-size:13px; font-weight:700; margin-bottom:7px; }
+.form-group input,.form-group textarea,.form-group select { width:100%; padding:12px 15px; border-radius:10px; border:1.5px solid var(--border); background:var(--bg-card); color:var(--text); font-size:15px; font-family:inherit; transition:border-color .2s; outline:none; }
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus { border-color:var(--eco-green); }
+.form-group textarea { min-height:110px; resize:vertical; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.checkbox-label { display:flex; align-items:center; gap:10px; cursor:pointer; font-size:14px; }
+.checkbox-label input { width:auto; }
+.booking-summary { background:var(--bg-alt); border-radius:14px; padding:24px; margin-bottom:24px; border:1px solid var(--border); }
+.summary-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border); font-size:14px; }
+.summary-row:last-child { border-bottom:none; font-weight:800; font-size:18px; }
+.summary-row span:last-child { color:var(--eco-green); }
+.success-box { text-align:center; padding:60px 24px; }
+.success-icon { font-size:80px; margin-bottom:24px; }
+.success-box h2 { font-size:32px; font-weight:800; margin-bottom:12px; color:var(--eco-green); }
+.success-box p { font-size:16px; color:var(--text-muted); margin-bottom:32px; }
+
+/* ABOUT */
+.mission-vision { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-bottom:64px; }
+.mv-card { padding:36px; border-radius:18px; border:1px solid var(--border); background:var(--bg-card); box-shadow:var(--shadow); }
+.mv-card .mv-icon { font-size:38px; margin-bottom:16px; }
+.mv-card h2 { font-size:24px; font-weight:700; margin-bottom:12px; }
+.mv-card .quote { font-size:17px; font-weight:600; color:var(--eco-green); margin-bottom:12px; font-style:italic; line-height:1.5; }
+.mv-card p { color:var(--text-muted); line-height:1.85; font-size:15px; }
+.story-text p { color:var(--text-muted); line-height:1.9; font-size:16px; margin-bottom:20px; }
+.team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.team-card { background:var(--bg-card); border-radius:16px; overflow:hidden; border:1px solid var(--border); text-align:center; box-shadow:var(--shadow); transition:all .3s; }
+.team-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-hover); }
+.team-photo { height:200px; overflow:hidden; }
+.team-photo img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+.team-card:hover .team-photo img { transform:scale(1.06); }
+.team-info { padding:20px; }
+.team-info h3 { font-size:16px; font-weight:700; margin-bottom:4px; }
+.team-info .role { font-size:12px; color:var(--eco-green); font-weight:700; margin-bottom:10px; text-transform:uppercase; letter-spacing:.5px; }
+.team-info p { font-size:13px; color:var(--text-muted); line-height:1.6; }
+
+/* REVIEWS */
+.rating-hero { background:linear-gradient(135deg,var(--eco-green),#1a3a0a); padding:64px 24px; text-align:center; color:#fff; }
+.big-rating { font-size:88px; font-weight:800; color:#A5D6A7; line-height:1; }
+.rating-stars { font-size:40px; color:#F59E0B; margin:10px 0; }
+.rating-base { font-size:16px; opacity:.75; margin-bottom:32px; }
+.rating-bar-section { max-width:380px; margin:0 auto 32px; }
+.rating-bar-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.rb-label { font-size:13px; width:46px; text-align:right; opacity:.75; }
+.rb-bar { flex:1; height:8px; background:rgba(255,255,255,.2); border-radius:4px; overflow:hidden; }
+.rb-fill { height:100%; background:#A5D6A7; border-radius:4px; }
+.rb-pct { font-size:12px; width:30px; opacity:.65; }
+.badges-row { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+.badge { display:flex; align-items:center; gap:6px; padding:9px 18px; background:rgba(255,255,255,.14); border-radius:30px; font-size:13px; font-weight:600; }
+.review-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.review-card { background:var(--bg-card); border-radius:14px; padding:24px; border:1px solid var(--border); box-shadow:var(--shadow); }
+.review-header { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.review-avatar { width:46px; height:46px; border-radius:50%; overflow:hidden; flex-shrink:0; }
+.review-avatar img { width:100%; height:100%; object-fit:cover; }
+.review-meta h4 { font-size:15px; font-weight:700; }
+.review-date { font-size:12px; color:var(--text-muted); }
+.review-stars { font-size:14px; color:#F59E0B; margin-bottom:10px; }
+.review-text { font-size:14px; color:var(--text-muted); line-height:1.75; }
+
+/* GALLERY */
+.gallery-filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px; justify-content:center; }
+.filter-btn { padding:9px 20px; border-radius:30px; border:1.5px solid var(--border); cursor:pointer; font-size:14px; font-weight:600; background:var(--bg-card); color:var(--text); transition:all .2s; }
+.filter-btn:hover,.filter-btn.active { background:var(--eco-green); color:#fff; border-color:var(--eco-green); }
+.gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.gallery-item { aspect-ratio:1; border-radius:14px; overflow:hidden; cursor:pointer; position:relative; }
+.gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+.gallery-item:hover img { transform:scale(1.07); }
+.gallery-overlay { position:absolute; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; opacity:0; transition:.3s; }
+.gallery-item:hover .gallery-overlay { opacity:1; }
+.gallery-icon { width:48px; height:48px; background:rgba(255,255,255,.2); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:22px; backdrop-filter:blur(4px); }
+.gallery-caption { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent,rgba(0,0,0,.75)); padding:28px 14px 14px; color:#fff; font-size:13px; font-weight:600; opacity:0; transition:.3s; }
+.gallery-item:hover .gallery-caption { opacity:1; }
+.lightbox { display:none; position:fixed; inset:0; z-index:2000; background:rgba(0,0,0,.92); align-items:center; justify-content:center; flex-direction:column; }
+.lightbox.open { display:flex; }
+.lightbox-img { max-width:90vw; max-height:82vh; border-radius:14px; overflow:hidden; }
+.lightbox-img img { width:100%; height:100%; object-fit:contain; max-height:82vh; }
+.lightbox-close { position:absolute; top:20px; right:24px; font-size:32px; color:#fff; cursor:pointer; background:none; border:none; opacity:.8; }
+.lightbox-close:hover { opacity:1; }
+.lightbox-caption { color:#fff; margin-top:16px; font-size:15px; opacity:.8; }
+
+/* CONTACT */
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+.contact-info-card { background:var(--bg-card); border-radius:18px; padding:32px; border:1px solid var(--border); box-shadow:var(--shadow); }
+.contact-item { display:flex; gap:16px; align-items:flex-start; padding:18px 0; border-bottom:1px solid var(--border); }
+.contact-item:last-child { border-bottom:none; }
+.ci-icon { width:44px; height:44px; border-radius:10px; background:rgba(45,80,22,.1); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+.ci-label { font-size:11px; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:3px; }
+.ci-value { font-size:15px; font-weight:600; }
+.map-box { border-radius:14px; overflow:hidden; margin-top:24px; height:220px; background:var(--bg-alt); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; }
+.contact-form-card { background:var(--bg-card); border-radius:18px; padding:32px; border:1px solid var(--border); box-shadow:var(--shadow); }
+
+/* BACK TO TOP */
+#back-top { position:fixed; bottom:24px; right:24px; width:48px; height:48px; background:var(--eco-green); color:#fff; border:none; border-radius:12px; font-size:20px; cursor:pointer; display:none; align-items:center; justify-content:center; box-shadow:0 4px 16px rgba(45,80,22,.4); transition:all .2s; z-index:999; }
+#back-top:hover { background:var(--eco-light); transform:translateY(-3px); }
+#back-top.visible { display:flex; }
+
+/* ANIMATIONS */
+.fade-up { opacity:0; transform:translateY(28px); transition:opacity .6s,transform .6s; }
+.fade-up.in { opacity:1; transform:none; }
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .cards-5{grid-template-columns:repeat(3,1fr);}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+  .team-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-grid{grid-template-columns:repeat(3,1fr);}
+  .two-col,.service-detail-grid{grid-template-columns:1fr;gap:32px;}
+  .mission-vision{grid-template-columns:1fr;}
+  .review-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  .nav-links,.btn-nav{display:none;}
+  .hamburger{display:flex;}
+  .hero h1{font-size:38px;}
+  .cards-5{grid-template-columns:1fr 1fr;}
+  .cards-3{grid-template-columns:1fr;}
+  .cards-2{grid-template-columns:1fr;}
+  .event-card{flex-direction:column;}
+  .event-img-wrap{width:100%;height:180px;}
+  .testimonial-grid{grid-template-columns:1fr;}
+  .review-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .team-grid{grid-template-columns:1fr 1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .booking-steps{flex-direction:column;}
+  .booking-step{border-right:none;border-bottom:1px solid var(--border);}
+  .workshop-select-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:24px;}
+  .section-title{font-size:28px;}
+  .page-hero h1{font-size:34px;}
+  .cta-content h2{font-size:30px;}
+  .points-grid{grid-template-columns:1fr;}
+  .menu-grid{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .cards-5{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .team-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="showPage('home')">
+      <div class="logo-icon">
+        <img src="https://assets-v2.lottiefiles.com/a/bf723434-1187-11ee-a098-0786136db84a/6Ok2Iy0c7w.png" alt="Green Hub Logo">
+      </div>
+      <div>
+        <div class="logo-text">Liverpool Green Hub</div>
+        <div class="logo-sub">Community Sustainability Centre</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <a href="#" onclick="showPage('services')" id="nav-services">Services</a>
+      <a href="#" onclick="showPage('bookings')" id="nav-bookings">Bookings</a>
+      <a href="#" onclick="showPage('about')" id="nav-about">About</a>
+      <a href="#" onclick="showPage('reviews')" id="nav-reviews">Reviews</a>
+      <a href="#" onclick="showPage('gallery')" id="nav-gallery">Gallery</a>
+      <a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="dark-toggle" id="darkBtn" onclick="toggleDark()" aria-label="Toggle dark mode">🌙</button>
+      <a href="#" class="btn-nav" onclick="showPage('bookings')">Book Now</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="showPage('home');toggleMenu()">🏠 Home</a>
+  <a href="#" onclick="showPage('services');toggleMenu()">🌱 Services</a>
+  <a href="#" onclick="showPage('bookings');toggleMenu()">📅 Bookings</a>
+  <a href="#" onclick="showPage('about');toggleMenu()">👥 About Us</a>
+  <a href="#" onclick="showPage('reviews');toggleMenu()">⭐ Reviews</a>
+  <a href="#" onclick="showPage('gallery');toggleMenu()">📷 Gallery</a>
+  <a href="#" onclick="showPage('contact');toggleMenu()">📍 Contact</a>
+</div>
+
+<!-- ====== HOME ====== -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-bg-img" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1600&h=900&fit=crop&crop=center" alt="Community garden">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="label" style="background:rgba(165,214,167,.18);color:#A5D6A7;">Liverpool NSW, Australia</div>
+      <h1>Learn It.<br><span>Grow It.</span><br>Live It.</h1>
+      <p>Creating a greener Liverpool through sustainability education, locally sourced food, and community experiences.</p>
+      <div class="hero-btns">
+        <a class="btn btn-white" href="#" onclick="showPage('bookings')">📅 Book a Workshop</a>
+        <a class="btn btn-secondary" style="border-color:rgba(255,255,255,.45);color:#fff;" href="#" onclick="showPage('services')">🌿 Explore Services</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hero-stat-num" id="cnt1">0+</div><div class="hero-stat-label">Community Members</div></div>
+        <div><div class="hero-stat-num" id="cnt2">0+</div><div class="hero-stat-label">Green Points Members</div></div>
+        <div><div class="hero-stat-num" id="cnt3">0+</div><div class="hero-stat-label">Workshops Hosted</div></div>
+        <div><div class="hero-stat-num" id="cnt4">0★</div><div class="hero-stat-label">Community Rating</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT PREVIEW -->
+  <section style="background:var(--bg-alt);">
+    <div class="section" style="padding-top:0;padding-bottom:0;">
+      <div class="two-col" style="padding:80px 0;">
+        <div class="about-text fade-up">
+          <div class="label">About Us</div>
+          <h2 class="section-title">About Liverpool Green Hub</h2>
+          <p>Liverpool Green Hub is a thriving community sustainability centre right in the heart of Liverpool, NSW. We believe sustainable living should be accessible, enjoyable, and rewarding for absolutely everyone — whether you're a passionate eco-warrior or simply curious about making greener choices.</p>
+          <p>Our centre brings together environmental education workshops, a flourishing community garden, an eco-conscious café, a locally sourced produce store, and our beloved Green Points Rewards Program — all under one welcoming roof.</p>
+          <p>From beginner composting classes to family gardening days, our programs are designed to inspire and empower our community to embrace sustainable living in practical, everyday ways.</p>
+          <a class="btn btn-primary" style="margin-top:12px;" href="#" onclick="showPage('about')">Learn More About Us →</a>
+        </div>
+        <div class="about-img fade-up">
+          <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=700&h=500&fit=crop&crop=center" alt="Community garden activities">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <div class="section">
+    <div class="centered fade-up">
+      <div class="label">Why Choose Us</div>
+      <h2 class="section-title">Everything You Need for Sustainable Living</h2>
+      <p class="section-sub">Five unique offerings, one welcoming community hub in Liverpool.</p>
+    </div>
+    <div class="cards-5">
+      <div class="feature-card fade-up"><div class="card-icon">🌱</div><h3>Sustainability Education</h3><p>Expert-led workshops on composting, water saving, and sustainable gardening for all skill levels.</p></div>
+      <div class="feature-card fade-up"><div class="card-icon">🥕</div><h3>Fresh Local Produce</h3><p>Direct access to organic vegetables grown right here in our community gardens.</p></div>
+      <div class="feature-card fade-up"><div class="card-icon">☕</div><h3>Eco Café</h3><p>Organic coffee, fresh sandwiches, local produce bowls, and smoothies in a warm space.</p></div>
+      <div class="feature-card fade-up"><div class="card-icon">👨‍👩‍👧</div><h3>Community Events</h3><p>Family-friendly activities, volunteer opportunities, and events that bring people together.</p></div>
+      <div class="feature-card fade-up"><div class="card-icon">🏆</div><h3>Rewards Program</h3><p>Earn Green Points and unlock exclusive discounts, free workshops, and gardening supplies.</p></div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bg">
+    <div class="stats-grid">
+      <div class="stat-item fade-up"><span class="stat-num">500+</span><div class="stat-label">Community Members</div></div>
+      <div class="stat-item fade-up"><span class="stat-num">200+</span><div class="stat-label">Green Points Members</div></div>
+      <div class="stat-item fade-up"><span class="stat-num">50+</span><div class="stat-label">Workshops Hosted</div></div>
+      <div class="stat-item fade-up"><span class="stat-num">4.8★</span><div class="stat-label">Community Rating</div></div>
+    </div>
+  </div>
+
+  <!-- FEATURED SERVICES -->
+  <div class="section">
+    <div class="centered fade-up">
+      <div class="label">Our Services</div>
+      <h2 class="section-title">What We Offer</h2>
+      <p class="section-sub">Discover everything available at Liverpool Green Hub.</p>
+    </div>
+    <div class="cards-3">
+      <div class="service-card fade-up">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&h=300&fit=crop&crop=center" alt="Education Workshops"><div class="service-img-overlay">View Workshops →</div></div>
+        <div class="service-body"><h3>Education Workshops</h3><p>Hands-on workshops covering composting, water conservation, organic gardening, and sustainable cooking led by local experts.</p><a class="link-green" href="#" onclick="showPage('services')">Learn More →</a></div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=600&h=300&fit=crop&crop=center" alt="Community Garden"><div class="service-img-overlay">Explore the Garden →</div></div>
+        <div class="service-body"><h3>Community Garden</h3><p>Volunteer, grow fresh produce, and connect with like-minded community members in our beautiful shared garden space.</p><a class="link-green" href="#" onclick="showPage('services')">Learn More →</a></div>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=300&fit=crop&crop=center" alt="Eco Café"><div class="service-img-overlay">Visit the Café →</div></div>
+        <div class="service-body"><h3>Sustainability Café</h3><p>Enjoy organic coffee and fresh food made with locally sourced ingredients in our eco-friendly café setting.</p><a class="link-green" href="#" onclick="showPage('services')">Learn More →</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENTS -->
+  <div style="background:var(--bg-alt);">
+    <div class="section">
+      <div class="centered fade-up">
+        <div class="label">Upcoming Events</div>
+        <h2 class="section-title">Join Us This Month</h2>
+        <p class="section-sub">Book your spot at one of our upcoming workshops and events.</p>
+      </div>
+      <div class="cards-2">
+        <div class="event-card fade-up">
+          <div class="event-img-wrap" style="position:relative;width:120px;flex-shrink:0;">
+            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=200&h=300&fit=crop&crop=center" alt="Composting" style="width:100%;height:100%;object-fit:cover;">
+            <div class="event-date-badge"><div class="em">JUL</div><div class="ed">12</div></div>
+          </div>
+          <div class="event-body"><div class="event-tag">🌱 Workshop</div><h3>Beginner Composting Workshop</h3><div class="event-meta"><span>⏰ 10:00–12:00 PM</span><span>👥 12 spots left</span></div><div class="event-price">$25</div><a class="btn btn-primary btn-sm" href="#" onclick="showPage('bookings')">Book Now</a></div>
+        </div>
+        <div class="event-card fade-up">
+          <div class="event-img-wrap" style="position:relative;width:120px;flex-shrink:0;">
+            <img src="https://images.unsplash.com/photo-1536514498073-50e69d39c6cf?w=200&h=300&fit=crop&crop=center" alt="Family Gardening" style="width:100%;height:100%;object-fit:cover;">
+            <div class="event-date-badge"><div class="em">JUL</div><div class="ed">19</div></div>
+          </div>
+          <div class="event-body"><div class="event-tag">👨‍👩‍👧 Family</div><h3>Family Gardening Day</h3><div class="event-meta"><span>⏰ 9:00 AM – 1:00 PM</span><span>👥 8 spots left</span></div><div class="event-price">Free</div><a class="btn btn-primary btn-sm" href="#" onclick="showPage('bookings')">Register</a></div>
+        </div>
+        <div class="event-card fade-up">
+          <div class="event-img-wrap" style="position:relative;width:120px;flex-shrink:0;">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=200&h=300&fit=crop&crop=center" alt="Cooking class" style="width:100%;height:100%;object-fit:cover;">
+            <div class="event-date-badge"><div class="em">JUL</div><div class="ed">26</div></div>
+          </div>
+          <div class="event-body"><div class="event-tag">🍳 Cooking</div><h3>Sustainable Cooking Class</h3><div class="event-meta"><span>⏰ 2:00 – 4:30 PM</span><span>👥 5 spots left</span></div><div class="event-price">$35</div><a class="btn btn-primary btn-sm" href="#" onclick="showPage('bookings')">Book Now</a></div>
+        </div>
+        <div class="event-card fade-up">
+          <div class="event-img-wrap" style="position:relative;width:120px;flex-shrink:0;">
+            <img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=200&h=300&fit=crop&crop=center" alt="Kids planting" style="width:100%;height:100%;object-fit:cover;">
+            <div class="event-date-badge"><div class="em">AUG</div><div class="ed">2</div></div>
+          </div>
+          <div class="event-body"><div class="event-tag">🌻 Kids</div><h3>Kids Planting Session</h3><div class="event-meta"><span>⏰ 10:00 – 11:30 AM</span><span>👥 15 spots left</span></div><div class="event-price">$15</div><a class="btn btn-primary btn-sm" href="#" onclick="showPage('bookings')">Book Now</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="section">
+    <div class="centered fade-up">
+      <div class="label">Community Love</div>
+      <h2 class="section-title">What Our Community Says</h2>
+      <p class="section-sub">Real stories from our wonderful Liverpool community members.</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>Wonderful community atmosphere and truly transformative workshops. We've completely changed how our family approaches sustainability!</p>
+        <div class="reviewer"><div class="reviewer-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="Sarah M"></div><div><div class="reviewer-name">Sarah M.</div><div class="reviewer-role">Eco-Conscious Mum</div></div></div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>The café food is incredibly fresh and the staff are so welcoming. I come here every Saturday morning — it's my happy place!</p>
+        <div class="reviewer"><div class="reviewer-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=face" alt="James K"></div><div><div class="reviewer-name">James K.</div><div class="reviewer-role">Regular Visitor</div></div></div>
+      </div>
+      <div class="testimonial-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p>My children absolutely loved the gardening activities. We'll definitely be back. So good to see kids getting their hands in the soil!</p>
+        <div class="reviewer"><div class="reviewer-avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=80&h=80&fit=crop&crop=face" alt="Amanda T"></div><div><div class="reviewer-name">Amanda T.</div><div class="reviewer-role">Local Parent</div></div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;"><a class="btn btn-secondary" href="#" onclick="showPage('reviews')">Read All Reviews</a></div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-bg"><img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1600&h=700&fit=crop&crop=center" alt="Community garden"></div>
+    <div class="cta-overlay"></div>
+    <div class="cta-content">
+      <h2>Join Liverpool's Green Movement Today</h2>
+      <p>Become part of a thriving community committed to sustainable living</p>
+      <div class="cta-btns">
+        <a class="btn btn-white" href="#" onclick="showPage('services')">🏆 Join Rewards Program</a>
+        <a class="btn btn-secondary" style="border-color:rgba(255,255,255,.45);color:#fff;" href="#" onclick="showPage('bookings')">📅 Book Your First Workshop</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <div style="width:36px;height:36px;border-radius:8px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=72&h=72&fit=crop" alt="Logo" style="width:100%;height:100%;object-fit:cover;"></div>
+            <div style="font-weight:800;color:#fff;font-size:14px;">Liverpool Green Hub</div>
+          </div>
+          <p>Making sustainable living accessible and rewarding for everyone in Liverpool, NSW, Australia.</p>
+          <div class="newsletter-row"><input type="email" placeholder="Your email address"><button onclick="subscribeNewsletter()">Subscribe</button></div>
+          <div class="footer-socials" style="margin-top:14px;"><a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a><a href="#">💼</a></div>
+        </div>
+        <div class="footer-col"><h4>Explore</h4><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="showPage('services')">Services</a><a href="#" onclick="showPage('bookings')">Book a Workshop</a><a href="#" onclick="showPage('gallery')">Gallery</a></div>
+        <div class="footer-col"><h4>About</h4><a href="#" onclick="showPage('about')">Our Story</a><a href="#" onclick="showPage('about')">Meet the Team</a><a href="#" onclick="showPage('reviews')">Reviews</a><a href="#" onclick="showPage('contact')">Contact Us</a></div>
+        <div class="footer-col"><h4>Visit Us</h4><a href="#">📍 Liverpool, NSW 2170</a><a href="#">📞 (02) 9000 1234</a><a href="#">✉️ hello@liverpoolgreenhub.com.au</a><a href="#">🕐 Mon–Fri 8am–6pm</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Liverpool Green Hub. All rights reserved.</span><span style="color:rgba(255,255,255,.35);">Proudly serving Liverpool 🌿</span></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ====== SERVICES ====== -->
+<div id="page-services" class="page">
+  <div class="page-hero">
+    <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=1400&h=400&fit=crop&crop=center" alt="Services hero"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content"><h1>Our Services</h1><p>Everything you need to live a more sustainable, connected, and rewarding life.</p></div>
+  </div>
+  <div class="section">
+    <!-- Workshops -->
+    <div class="service-section">
+      <div class="label">Programmes</div>
+      <h2 class="section-title">Environmental Education Workshops</h2>
+      <p style="color:var(--text-muted);max-width:600px;margin-bottom:32px;line-height:1.85;">Our workshops are designed to turn curiosity into capability. Led by passionate local experts, every session is hands-on, practical, and genuinely fun — whether you're 8 or 80.</p>
+      <div class="workshop-list">
+        <div class="workshop-item"><div class="wi-icon">♻️</div><div><h4>Composting Fundamentals</h4><p>Learn to transform kitchen and garden waste into nutrient-rich compost. Take home a starter kit and the knowledge to maintain a thriving compost system at home.</p></div></div>
+        <div class="workshop-item"><div class="wi-icon">💧</div><div><h4>Water Saving Strategies</h4><p>Discover practical, home-ready techniques to reduce your water footprint — from rainwater harvesting to smart irrigation and drought-tolerant planting.</p></div></div>
+        <div class="workshop-item"><div class="wi-icon">🌻</div><div><h4>Sustainable Gardening</h4><p>Master organic growing methods, soil health, companion planting, and pesticide-free approaches to growing your own food at home throughout the year.</p></div></div>
+      </div>
+      <div style="margin-top:28px;"><a class="btn btn-primary" href="#" onclick="showPage('bookings')">View All Workshops & Book</a></div>
+    </div>
+
+    <!-- Community Garden -->
+    <div class="service-section">
+      <div class="service-detail-grid">
+        <div>
+          <div class="label">Get Your Hands Dirty</div>
+          <h2 class="section-title">Community Garden</h2>
+          <p style="color:var(--text-muted);line-height:1.85;margin-bottom:24px;">Our community garden is a living classroom and a green sanctuary. Whether you'd like to volunteer, grow your own produce, or simply enjoy the space, you're warmly welcome here.</p>
+          <div class="workshop-list">
+            <div class="workshop-item"><div class="wi-icon">🤝</div><div><h4>Volunteer Opportunities</h4><p>Join our regular working bees and help maintain this beautiful shared space for the whole community.</p></div></div>
+            <div class="workshop-item"><div class="wi-icon">🥬</div><div><h4>Grow Your Own</h4><p>Access garden beds and expert guidance to grow seasonal vegetables, herbs, and fruits organically.</p></div></div>
+            <div class="workshop-item"><div class="wi-icon">👨‍👩‍👧</div><div><h4>Family Activities</h4><p>Bring the kids! Our family-friendly garden activities make learning about nature a joy for all ages.</p></div></div>
+          </div>
+          <a class="btn btn-primary" style="margin-top:24px;" href="#" onclick="showPage('contact')">Get Involved →</a>
+        </div>
+        <div class="service-big-img"><img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=700&h=500&fit=crop&crop=center" alt="Community garden"></div>
+      </div>
+    </div>
+
+    <!-- Café -->
+    <div class="service-section">
+      <div class="service-detail-grid">
+        <div class="service-big-img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&h=500&fit=crop&crop=center" alt="Eco Café"></div>
+        <div>
+          <div class="label">Eat Well, Live Green</div>
+          <h2 class="section-title">Sustainability Café</h2>
+          <p style="color:var(--text-muted);margin-bottom:24px;line-height:1.85;">Our café is the heart of the hub — a warm, welcoming space serving organic coffee, fresh food, and seasonal specials made with locally sourced ingredients.</p>
+          <div class="menu-grid">
+            <div class="menu-item"><div class="mi-icon">☕</div><div><h4>Organic Coffee</h4><p>Ethically sourced, locally roasted.</p></div></div>
+            <div class="menu-item"><div class="mi-icon">🥪</div><div><h4>Fresh Sandwiches</h4><p>Made daily with seasonal produce.</p></div></div>
+            <div class="menu-item"><div class="mi-icon">🥗</div><div><h4>Produce Bowls</h4><p>Hearty, nourishing and colourful.</p></div></div>
+            <div class="menu-item"><div class="mi-icon">🥤</div><div><h4>Smoothies</h4><p>Vibrant blends, fresh fruit & veg.</p></div></div>
+          </div>
+          <div class="hours-grid" style="max-width:380px;margin-top:24px;">
+            <h3 style="margin-bottom:10px;font-size:16px;">Café Hours</h3>
+            <div class="hours-row"><span>Monday – Friday</span><span>8:00 AM – 6:00 PM</span></div>
+            <div class="hours-row"><span>Saturday</span><span>8:00 AM – 4:00 PM</span></div>
+            <div class="hours-row"><span>Sunday</span><span>9:00 AM – 2:00 PM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Produce Store -->
+    <div class="service-section">
+      <div class="service-detail-grid">
+        <div>
+          <div class="label">Shop Local</div>
+          <h2 class="section-title">Produce & Eco Store</h2>
+          <p style="color:var(--text-muted);line-height:1.85;margin-bottom:24px;">Take the goodness home. Our store stocks fresh seasonal vegetables, eco-friendly household products, and everything you need to start or expand your home garden.</p>
+          <div class="points-grid">
+            <div class="points-card"><div class="pc-icon">🥦</div><h4>Local Vegetables</h4><p>Seasonal, organic produce from our community gardens.</p></div>
+            <div class="points-card"><div class="pc-icon">🧴</div><h4>Eco Products</h4><p>Sustainable household items and zero-waste essentials.</p></div>
+            <div class="points-card"><div class="pc-icon">🪴</div><h4>Garden Supplies</h4><p>Seeds, compost, tools, and guides for home gardeners.</p></div>
+          </div>
+        </div>
+        <div class="service-big-img"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=700&h=500&fit=crop&crop=center" alt="Fresh produce store"></div>
+      </div>
+    </div>
+
+    <!-- Green Points -->
+    <div class="service-section" style="border-bottom:none;">
+      <div class="centered" style="margin-bottom:40px;">
+        <div class="label">Rewards</div>
+        <h2 class="section-title">Green Points Rewards Program</h2>
+        <p class="section-sub">The more you engage, the more you earn. Our loyalty program rewards sustainable choices.</p>
+      </div>
+      <div class="cards-3" style="margin-bottom:40px;">
+        <div class="service-card"><div class="service-img"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=300&fit=crop" alt="Earn points"><div class="service-img-overlay">How to Earn →</div></div><div class="service-body"><h3>Earn Points By…</h3><p>Attending workshops (+50 pts), volunteering in the garden (+30 pts), using reusable containers at the café (+10 pts per visit).</p></div></div>
+        <div class="service-card"><div class="service-img"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600&h=300&fit=crop" alt="Rewards"><div class="service-img-overlay">See Rewards →</div></div><div class="service-body"><h3>Redeem For…</h3><p>Discounts on café purchases, free workshop spots, gardening supplies from our store, and exclusive community events.</p></div></div>
+        <div class="service-card"><div class="service-img"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&h=300&fit=crop" alt="Membership tiers"><div class="service-img-overlay">Learn More →</div></div><div class="service-body"><h3>Membership Tiers</h3><p>Seedling → Grower → Cultivator → Green Champion. Each tier unlocks greater rewards and exclusive community recognition.</p></div></div>
+      </div>
+      <div style="text-align:center;"><a class="btn btn-primary" href="#" onclick="showPage('contact')">Join the Rewards Program Today</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== BOOKINGS ====== -->
+<div id="page-bookings" class="page">
+  <div class="page-hero">
+    <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1400&h=400&fit=crop&crop=top" alt="Bookings hero"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content"><h1>Book a Workshop</h1><p>Choose your workshop, pick a date, and we'll see you soon!</p></div>
+  </div>
+  <div class="section">
+    <div id="bookingSuccess" class="success-box" style="display:none;">
+      <div class="success-icon">🎉</div>
+      <h2>Booking Confirmed!</h2>
+      <p>Thank you! Your booking has been received. A confirmation will be sent to your email shortly. We can't wait to see you at Liverpool Green Hub!</p>
+      <a class="btn btn-primary" href="#" onclick="showPage('home')">Back to Home</a>
+    </div>
+    <div id="bookingForm">
+      <div class="booking-steps">
+        <div class="booking-step active" id="step1"><div class="step-num">1</div><div class="step-label">Choose Workshop</div></div>
+        <div class="booking-step" id="step2"><div class="step-num">2</div><div class="step-label">Date & Time</div></div>
+        <div class="booking-step" id="step3"><div class="step-num">3</div><div class="step-label">Your Details</div></div>
+        <div class="booking-step" id="step4"><div class="step-num">4</div><div class="step-label">Confirm</div></div>
+      </div>
+      <div id="bStep1">
+        <h2 style="margin-bottom:24px;">Choose Your Workshop</h2>
+        <div class="workshop-select-grid">
+          <div class="ws-card" onclick="selectWorkshop(this,'Beginner Composting Workshop','$25','2 hours','Beginner')"><div class="ws-img"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=140&h=140&fit=crop" alt="Composting"></div><div class="ws-info"><h3>Beginner Composting Workshop</h3><p>Transform kitchen scraps into garden gold. Hands-on guide to home composting from scratch.</p><div class="ws-meta"><span class="ws-tag ws-price">$25</span><span class="ws-tag ws-dur">2 hours</span><span class="ws-tag ws-diff">Beginner</span></div></div></div>
+          <div class="ws-card" onclick="selectWorkshop(this,'Family Gardening Day','Free','4 hours','All Ages')"><div class="ws-img"><img src="https://images.unsplash.com/photo-1536514498073-50e69d39c6cf?w=140&h=140&fit=crop" alt="Family gardening"></div><div class="ws-info"><h3>Family Gardening Day</h3><p>A fun, hands-on day for the whole family. Kids and adults plant, dig, and discover together.</p><div class="ws-meta"><span class="ws-tag ws-price">Free</span><span class="ws-tag ws-dur">4 hours</span><span class="ws-tag ws-diff">All Ages</span></div></div></div>
+          <div class="ws-card" onclick="selectWorkshop(this,'Sustainable Cooking Class','$35','2.5 hours','Intermediate')"><div class="ws-img"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=140&h=140&fit=crop" alt="Cooking class"></div><div class="ws-info"><h3>Sustainable Cooking Class</h3><p>Learn to cook delicious meals using seasonal, local produce and reduce food waste in the process.</p><div class="ws-meta"><span class="ws-tag ws-price">$35</span><span class="ws-tag ws-dur">2.5 hours</span><span class="ws-tag ws-diff">Intermediate</span></div></div></div>
+          <div class="ws-card" onclick="selectWorkshop(this,'Kids Planting Session','$15','1.5 hours','Kids 5–12')"><div class="ws-img"><img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=140&h=140&fit=crop" alt="Kids planting"></div><div class="ws-info"><h3>Kids Planting Session</h3><p>Children learn to plant seeds and care for seedlings, taking home their very own pot plant.</p><div class="ws-meta"><span class="ws-tag ws-price">$15</span><span class="ws-tag ws-dur">1.5 hours</span><span class="ws-tag ws-diff">Kids 5–12</span></div></div></div>
+          <div class="ws-card" onclick="selectWorkshop(this,'Water Saving Workshop','$25','2 hours','All Levels')"><div class="ws-img"><img src="https://images.unsplash.com/photo-1468421201266-ec88b2809284?w=140&h=140&fit=crop" alt="Water saving"></div><div class="ws-info"><h3>Water Saving Workshop</h3><p>Rainwater collection, smart irrigation, and water-wise gardening techniques for your home.</p><div class="ws-meta"><span class="ws-tag ws-price">$25</span><span class="ws-tag ws-dur">2 hours</span><span class="ws-tag ws-diff">All Levels</span></div></div></div>
+          <div class="ws-card" onclick="selectWorkshop(this,'Sustainable Gardening Masterclass','$45','3 hours','Advanced')"><div class="ws-img"><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=140&h=140&fit=crop" alt="Gardening masterclass"></div><div class="ws-info"><h3>Gardening Masterclass</h3><p>Deep dive into organic soil health, companion planting, pest management, and year-round harvesting.</p><div class="ws-meta"><span class="ws-tag ws-price">$45</span><span class="ws-tag ws-dur">3 hours</span><span class="ws-tag ws-diff">Advanced</span></div></div></div>
+        </div>
+        <div style="margin-top:28px;text-align:right;"><button class="btn btn-primary" onclick="goStep(2)" id="step1Next" disabled style="opacity:.5;">Next: Choose Date →</button></div>
+      </div>
+      <div id="bStep2" style="display:none;">
+        <h2 style="margin-bottom:8px;">Choose a Date & Time</h2>
+        <p style="color:var(--text-muted);margin-bottom:24px;">Select an available date (highlighted) and your preferred time slot.</p>
+        <h3 style="font-size:17px;margin-bottom:4px;">July 2026</h3>
+        <div class="calendar-grid">
+          <div class="cal-header">Mon</div><div class="cal-header">Tue</div><div class="cal-header">Wed</div><div class="cal-header">Thu</div><div class="cal-header">Fri</div><div class="cal-header">Sat</div><div class="cal-header">Sun</div>
+          <div class="cal-day empty"></div><div class="cal-day past">1</div><div class="cal-day past">2</div><div class="cal-day past">3</div><div class="cal-day past">4</div><div class="cal-day past">5</div><div class="cal-day past">6</div>
+          <div class="cal-day past">7</div><div class="cal-day past">8</div><div class="cal-day past">9</div><div class="cal-day past">10</div><div class="cal-day past">11</div><div class="cal-day available" onclick="selectDate(this,'Sat 12 Jul')">12</div><div class="cal-day past">13</div>
+          <div class="cal-day past">14</div><div class="cal-day past">15</div><div class="cal-day available" onclick="selectDate(this,'Wed 16 Jul')">16</div><div class="cal-day past">17</div><div class="cal-day past">18</div><div class="cal-day available" onclick="selectDate(this,'Sat 19 Jul')">19</div><div class="cal-day past">20</div>
+          <div class="cal-day past">21</div><div class="cal-day past">22</div><div class="cal-day available" onclick="selectDate(this,'Wed 23 Jul')">23</div><div class="cal-day past">24</div><div class="cal-day past">25</div><div class="cal-day available" onclick="selectDate(this,'Sat 26 Jul')">26</div><div class="cal-day past">27</div>
+          <div class="cal-day past">28</div><div class="cal-day past">29</div><div class="cal-day available" onclick="selectDate(this,'Wed 30 Jul')">30</div><div class="cal-day past">31</div><div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day empty"></div>
+        </div>
+        <h3 style="font-size:15px;margin-top:20px;margin-bottom:10px;">Available Time Slots</h3>
+        <div class="time-slots">
+          <div class="time-slot available" onclick="selectTime(this,'9:00 AM')">9:00 AM</div>
+          <div class="time-slot available" onclick="selectTime(this,'10:00 AM')">10:00 AM</div>
+          <div class="time-slot full">12:00 PM (Full)</div>
+          <div class="time-slot available" onclick="selectTime(this,'2:00 PM')">2:00 PM</div>
+          <div class="time-slot available" onclick="selectTime(this,'4:00 PM')">4:00 PM</div>
+        </div>
+        <div style="display:flex;gap:16px;margin-top:28px;justify-content:space-between;"><button class="btn btn-secondary" onclick="goStep(1)">← Back</button><button class="btn btn-primary" onclick="goStep(3)" id="step2Next" disabled style="opacity:.5;">Next: Your Details →</button></div>
+      </div>
+      <div id="bStep3" style="display:none;">
+        <h2 style="margin-bottom:24px;">Your Details</h2>
+        <div class="form-row"><div class="form-group"><label>Full Name *</label><input type="text" id="bName" placeholder="Jane Smith" oninput="checkStep3()"></div><div class="form-group"><label>Email Address *</label><input type="email" id="bEmail" placeholder="jane@example.com" oninput="checkStep3()"></div></div>
+        <div class="form-row"><div class="form-group"><label>Phone Number</label><input type="tel" id="bPhone" placeholder="(02) 1234 5678"></div><div class="form-group"><label>Number of Attendees *</label><select id="bAttendees" onchange="checkStep3()"><option value="">Select…</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div></div>
+        <div class="form-group"><label>Special Requirements / Dietary Restrictions</label><textarea id="bRequirements" placeholder="Please let us know about any accessibility needs, dietary requirements, or other special requests…"></textarea></div>
+        <label class="checkbox-label" style="margin-bottom:24px;"><input type="checkbox"> Subscribe to our newsletter for events and news</label>
+        <div style="display:flex;gap:16px;justify-content:space-between;"><button class="btn btn-secondary" onclick="goStep(2)">← Back</button><button class="btn btn-primary" onclick="goStep(4)" id="step3Next" disabled style="opacity:.5;">Next: Confirm Booking →</button></div>
+      </div>
+      <div id="bStep4" style="display:none;">
+        <h2 style="margin-bottom:24px;">Confirm Your Booking</h2>
+        <div class="booking-summary" id="bookingSummary"></div>
+        <label class="checkbox-label" style="margin-bottom:24px;"><input type="checkbox" id="bTerms" onchange="checkStep4()"> I agree to the terms and conditions</label>
+        <div style="display:flex;gap:16px;justify-content:space-between;"><button class="btn btn-secondary" onclick="goStep(3)">← Back</button><button class="btn btn-primary" onclick="confirmBooking()" id="step4Next" disabled style="opacity:.5;">✅ Confirm Booking</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== ABOUT ====== -->
+<div id="page-about" class="page">
+  <div class="page-hero">
+    <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1400&h=400&fit=crop&crop=center" alt="Community team"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content"><h1>About Liverpool Green Hub</h1><p>Our story, our mission, and the passionate team behind it all.</p></div>
+  </div>
+  <div class="section">
+    <div class="mission-vision">
+      <div class="mv-card"><div class="mv-icon">🎯</div><h2>Our Mission</h2><div class="quote">"To make sustainable living accessible and rewarding for everyone."</div><p>We believe sustainability shouldn't be a privilege. Everything we do — from our free community events to our affordable workshops and café prices — is designed to lower the barrier to greener living for every resident of Liverpool.</p></div>
+      <div class="mv-card"><div class="mv-icon">🔭</div><h2>Our Vision</h2><div class="quote">"A future where sustainable living is embedded in everyday life."</div><p>We're working toward a Liverpool where recycling, growing your own food, choosing local produce, and treading lightly on the earth are simply part of daily life — as natural as making your morning coffee.</p></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:80px;">
+      <div class="story-text">
+        <div class="label">Our Story</div>
+        <h2 class="section-title">How It All Began</h2>
+        <p>Liverpool Green Hub began as an HSC Business Studies assessment created by four idiotic high school friends who needed to develop a business idea to graduate. What started as a simple school task soon became a project they were genuinely passionate about. Through their research, they discovered a growing interest in sustainability within the Liverpool community. They wanted to create something unique that could make a positive impact. This inspired the idea of Liverpool Green Hub.
+
+The group designed Liverpool Green Hub as a community sustainability centre that combines environmental education, community gardening, a sustainability café, and locally sourced produce in one place. Their goal was to encourage people to live more sustainably while also bringing the community together. They believed learning about the environment should be fun, practical, and accessible to everyone. The Green Points Rewards Program was also created to encourage long-term participation. The project became much more than just an assignment.
+
+Although the founders still joke that Liverpool Green Hub only exists because they were trying to pass the HSC, the idea represents something much bigger. It shows how creativity and teamwork can turn a classroom task into a meaningful vision for the future. The project demonstrates that young people can develop solutions to real community issues. Liverpool Green Hub stands as a symbol of innovation, sustainability, and community spirit. Sometimes the best ideas begin with four students trying to graduate.
+ </p>
+      </div>
+      <div style="border-radius:20px;overflow:hidden;height:420px;"><img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=700&h=500&fit=crop&crop=center" alt="Community garden story" style="width:100%;height:100%;object-fit:cover;"></div>
+    </div>
+    <div class="label centered">The People</div>
+    <h2 class="section-title centered" style="margin-bottom:8px;">Meet the Team</h2>
+    <p class="section-sub centered">The passionate humans behind Liverpool's green movement.</p>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-photo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHdJFsz4ynX8f0OS2lrgRl3yd3ifsjmoq1YmZDb9RPOg&s=10" alt="Siegfried Clarence Marcel Arnillia Luba Jauculan Maraon"></div><div class="team-info"><h3>Siegfried Clarence Marcel Arnillia Luba Jauculan Maraon</h3><div class="role">Idiot no.1</div><p>A Filo who plays guitar</p></div></div>
+      <div class="team-card"><div class="team-photo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzDJsDjoWRyZXQZQbfNcTqpIGLFgGa5jL699wHDgw_iw&s=10" alt="Arva Athara Alfred Subedi"></div><div class="team-info"><h3>Arva Athara Alfred Subedi</h3><div class="role">Idiot no.2</div><p>"I live in a mountain"</p></div></div>
+      <div class="team-card"><div class="team-photo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMk9z4kL2ajpEIPKnNuXjhG8kmzik0R1vPNYhQhvG6_RGFy5KZ11L7Wcgq&s=10" alt="How many Ahmed Ahmed Ahmed Ahemds bro"></div><div class="team-info"><h3>Ahmed Ahmed</h3><div class="role">Idiot no.3</div><p>Why is Vinegar haram</p></div></div>
+      <div class="team-card"><div class="team-photo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi1YGllJ4LgL4_hSLTpsSw6zFt4t47J5rj2KNDnK8RWw&s" alt="Watch me ney ney nathaniel Billigieman or idk"></div><div class="team-info"><h3>Watch me ney ney nathaniel Billigieman or idk</h3><div class="role">Idiot no.4 but is actually the smartest</div><p>I blend in the dark</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== REVIEWS ====== -->
+<div id="page-reviews" class="page">
+  <div class="rating-hero">
+    <div class="big-rating">4.8</div>
+    <div class="rating-stars">★★★★★</div>
+    <div class="rating-base">Based on 275 Google Reviews</div>
+    <div class="rating-bar-section">
+      <div class="rating-bar-row"><span class="rb-label">5 ★</span><div class="rb-bar"><div class="rb-fill" style="width:78%"></div></div><span class="rb-pct">78%</span></div>
+      <div class="rating-bar-row"><span class="rb-label">4 ★</span><div class="rb-bar"><div class="rb-fill" style="width:16%"></div></div><span class="rb-pct">16%</span></div>
+      <div class="rating-bar-row"><span class="rb-label">3 ★</span><div class="rb-bar"><div class="rb-fill" style="width:4%"></div></div><span class="rb-pct">4%</span></div>
+      <div class="rating-bar-row"><span class="rb-label">2 ★</span><div class="rb-bar"><div class="rb-fill" style="width:1%"></div></div><span class="rb-pct">1%</span></div>
+      <div class="rating-bar-row"><span class="rb-label">1 ★</span><div class="rb-bar"><div class="rb-fill" style="width:1%"></div></div><span class="rb-pct">1%</span></div>
+    </div>
+    <div class="badges-row"><div class="badge">✔ Great for Families</div><div class="badge">✔ Great for Learning</div><div class="badge">✔ Community Events</div><div class="badge">✔ Eco-Friendly Dining</div></div>
+  </div>
+  <div class="section">
+    <div class="centered" style="margin-bottom:40px;"><h2 class="section-title">What Our Community Says</h2></div>
+    <div class="review-grid">
+      <div class="review-card"><div class="review-header"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=90&h=90&fit=crop&crop=face" alt="Sarah M"></div><div class="review-meta"><h4>Sarah M.</h4><div class="review-date">June 2026</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">Wonderful community atmosphere and amazing workshops. Highly recommend to anyone wanting to live more sustainably!</div></div>
+      <div class="review-card"><div class="review-header"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=90&h=90&fit=crop&crop=face" alt="James K"></div><div class="review-meta"><h4>James K.</h4><div class="review-date">May 2026</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">The café food is fresh and the staff are incredibly welcoming. Best coffee in Liverpool and I love that it's all organic.</div></div>
+      <div class="review-card"><div class="review-header"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=90&h=90&fit=crop&crop=face" alt="Amanda T"></div><div class="review-meta"><h4>Amanda T.</h4><div class="review-date">May 2026</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">My children loved the gardening activities. We'll definitely be back. So good to see kids getting their hands in the soil!</div></div>
+      <div class="review-card"><div class="review-header"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=90&h=90&fit=crop&crop=face" alt="Raj P"></div><div class="review-meta"><h4>Raj P.</h4><div class="review-date">April 2026</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">Perfect place to learn sustainable living. Great for families and young professionals alike. The composting workshop changed everything for me.</div></div>
+      <div class="review-card"><div class="review-header"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=90&h=90&fit=crop&crop=face" alt="Lisa W"></div><div class="review-meta"><h4>Lisa W.</h4><div class="review-date">April 2026</div></div></div><div class="review-stars">★★★★☆</div><div class="review-text">Excellent workshops and friendly, knowledgeable staff. Would love to see more evening sessions for those who work during the day!</div></div>
+      <div class="review-card"><div class="review-header"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1463453091185-61582044d556?w=90&h=90&fit=crop&crop=face" alt="Michael O"></div><div class="review-meta"><h4>Michael O.</h4><div class="review-date">March 2026</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">The Green Points program is fantastic. I love supporting local sustainability and getting rewarded for it. Such a clever idea!</div></div>
+      <div class="review-card"><div class="review-header"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=90&h=90&fit=crop&crop=face" alt="Priya S"></div><div class="review-meta"><h4>Priya S.</h4><div class="review-date">March 2026</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">I've been coming here every week for six months and each visit is a delight. The garden volunteers are so warm and helpful.</div></div>
+      <div class="review-card"><div class="review-header"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1521119989659-a83eee488004?w=90&h=90&fit=crop&crop=face" alt="David L"></div><div class="review-meta"><h4>David L.</h4><div class="review-date">February 2026</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">Took my daughter to the Kids Planting Session and she hasn't stopped talking about it since. She now tends her own plant at home!</div></div>
+      <div class="review-card"><div class="review-header"><div class="review-avatar"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=90&h=90&fit=crop&crop=face" alt="Catherine B"></div><div class="review-meta"><h4>Catherine B.</h4><div class="review-date">February 2026</div></div></div><div class="review-stars">★★★★★</div><div class="review-text">The sustainable cooking class was genuinely eye-opening. I had no idea how much food waste we were generating. 10/10 recommend!</div></div>
+    </div>
+    <div style="text-align:center;margin-top:48px;"><a class="btn btn-primary" href="#" onclick="showPage('bookings')">Join Our Community →</a></div>
+  </div>
+</div>
+
+<!-- ====== GALLERY ====== -->
+<div id="page-gallery" class="page">
+  <div class="page-hero">
+    <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=1400&h=400&fit=crop" alt="Gallery hero"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content"><h1>Photo Gallery</h1><p>Glimpses of our community, our garden, our café, and our events.</p></div>
+  </div>
+  <div class="section">
+    <div class="gallery-filters">
+      <button class="filter-btn active" onclick="filterGallery('all',this)">All Photos</button>
+      <button class="filter-btn" onclick="filterGallery('garden',this)">🌿 Community Garden</button>
+      <button class="filter-btn" onclick="filterGallery('workshops',this)">📚 Workshops</button>
+      <button class="filter-btn" onclick="filterGallery('cafe',this)">☕ Café</button>
+      <button class="filter-btn" onclick="filterGallery('produce',this)">🥕 Fresh Produce</button>
+      <button class="filter-btn" onclick="filterGallery('events',this)">🎉 Events</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" data-cat="garden" onclick="openLightbox('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900&h=700&fit=crop','Community Garden in Bloom')"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=400&fit=crop" alt="Community Garden"><div class="gallery-overlay"><div class="gallery-icon">🔍</div></div><div class="gallery-caption">Community Garden in Bloom</div></div>
+      <div class="gallery-item" data-cat="workshops" onclick="openLightbox('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=900&h=700&fit=crop','Sustainable Gardening Workshop')"><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=400&h=400&fit=crop" alt="Workshop"><div class="gallery-overlay"><div class="gallery-icon">🔍</div></div><div class="gallery-caption">Sustainable Gardening Workshop</div></div>
+      <div class="gallery-item" data-cat="cafe" onclick="openLightbox('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&h=700&fit=crop','Sustainability Café')"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=400&fit=crop" alt="Café"><div class="gallery-overlay"><div class="gallery-icon">🔍</div></div><div class="gallery-caption">Sustainability Café</div></div>
+      <div class="gallery-item" data-cat="produce" onclick="openLightbox('https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&h=700&fit=crop','Fresh Local Produce')"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&h=400&fit=crop" alt="Fresh Produce"><div class="gallery-overlay"><div class="gallery-icon">🔍</div></div><div class="gallery-caption">Fresh Local Produce</div></div>
+      <div class="gallery-item" data-cat="events" onclick="openLightbox('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&h=700&fit=crop','Community Event Day')"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400&h=400&fit=crop" alt="Community event"><div class="gallery-overlay"><div class="gallery-icon">🔍</div></div><div class="gallery-caption">Community Event Day</div></div>
+      <div class="gallery-item" data-cat="garden" onclick="openLightbox('https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=900&h=700&fit=crop','Garden Beds in Full Colour')"><img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?w=400&h=400&fit=crop" alt="Garden beds"><div class="gallery-overlay"><div class="gallery-icon">🔍</div></div><div class="gallery-caption">Garden Beds in Full Colour</div></div>
+      <div class="gallery-item" data-cat="workshops" onclick="openLightbox('https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=900&h=700&fit=crop','Kids Planting Session')"><img src="https://images.unsplash.com/photo-1590650153855-d9e808231d41?w=400&h=400&fit=crop" alt="Kids planting"><div class="gallery-overlay"><div class="gallery-icon">🔍</div></div><div class="gallery-caption">Kids Planting Session</div></div>
+      <div class="gallery-item" data-cat="cafe" onclick="openLightbox('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&h=700&fit=crop','Seasonal Menu Specials')"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=400&fit=crop" alt="Café food"><div class="gallery-overlay"><div class="gallery-icon">🔍</div></div><div class="gallery-caption">Seasonal Menu Specials</div></div>
+      <div class="gallery-item" data-cat="produce" onclick="openLightbox('https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=900&h=700&fit=crop','Harvest Day')"><img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=400&h=400&fit=crop" alt="Harvest"><div class="gallery-overlay"><div class="gallery-icon">🔍</div></div><div class="gallery-caption">Harvest Day</div></div>
+      <div class="gallery-item" data-cat="events" onclick="openLightbox('https://images.unsplash.com/photo-1536514498073-50e69d39c6cf?w=900&h=700&fit=crop','Family Gardening Day')"><img src="https://images.unsplash.com/photo-1536514498073-50e69d39c6cf?w=400&h=400&fit=crop" alt="Family gardening day"><div class="gallery-overlay"><div class="gallery-icon">🔍</div></div><div class="gallery-caption">Family Gardening Day</div></div>
+      <div class="gallery-item" data-cat="garden" onclick="openLightbox('https://images.unsplash.com/photo-1468421201266-ec88b2809284?w=900&h=700&fit=crop','Watering the Garden')"><img src="https://images.unsplash.com/photo-1468421201266-ec88b2809284?w=400&h=400&fit=crop" alt="Watering"><div class="gallery-overlay"><div class="gallery-icon">🔍</div></div><div class="gallery-caption">Watering the Garden</div></div>
+      <div class="gallery-item" data-cat="workshops" onclick="openLightbox('https://images.unsplash.com/photo-1552664730-d307ca884978?w=900&h=700&fit=crop','Workshop in Session')"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=400&fit=crop" alt="Workshop in session"><div class="gallery-overlay"><div class="gallery-icon">🔍</div></div><div class="gallery-caption">Workshop in Session</div></div>
+    </div>
+  </div>
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div class="lightbox-img"><img id="lightboxImg" src="" alt="Gallery image"></div>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+</div>
+
+<!-- ====== CONTACT ====== -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400&h=400&fit=crop&crop=top" alt="Contact hero"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content"><h1>Get in Touch</h1><p>We'd love to hear from you. Come visit us or drop us a line.</p></div>
+  </div>
+  <div class="section">
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-card">
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:4px;">Liverpool Green Hub</h3>
+          <p style="color:var(--text-muted);font-size:13px;margin-bottom:4px;">Community Sustainability Centre</p>
+          <div class="contact-item"><div class="ci-icon">📍</div><div><div class="ci-label">Address</div><div class="ci-value">Liverpool, NSW 2170, Australia</div></div></div>
+          <div class="contact-item"><div class="ci-icon">📞</div><div><div class="ci-label">Phone</div><div class="ci-value">(02) 9000 1234</div></div></div>
+          <div class="contact-item"><div class="ci-icon">✉️</div><div><div class="ci-label">Email</div><div class="ci-value">hello@liverpoolgreenhub.com.au</div></div></div>
+        </div>
+        <div style="margin-top:24px;">
+          <h3 style="font-size:17px;font-weight:700;margin-bottom:14px;">Opening Hours</h3>
+          <div class="hours-grid"><div class="hours-row"><span>Monday – Friday</span><span>8:00 AM – 6:00 PM</span></div><div class="hours-row"><span>Saturday</span><span>8:00 AM – 4:00 PM</span></div><div class="hours-row"><span>Sunday</span><span>9:00 AM – 2:00 PM</span></div></div>
+        </div>
+        <div class="map-box">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&h=300&fit=crop&crop=center" alt="Liverpool NSW" style="width:100%;height:100%;object-fit:cover;border-radius:14px;opacity:.7;">
+        </div>
+        <div style="margin-top:12px;"><a class="btn btn-primary btn-sm" href="https://maps.google.com/?q=Liverpool,NSW,Australia" target="_blank">📍 Get Directions</a></div>
+      </div>
+      <div class="contact-form-card">
+        <h3 style="font-size:20px;font-weight:700;margin-bottom:24px;">Send Us a Message</h3>
+        <div id="contactSuccess" style="display:none;text-align:center;padding:40px 0;"><div style="font-size:60px;margin-bottom:16px;">✅</div><h3 style="color:var(--eco-green);margin-bottom:8px;">Message Sent!</h3><p style="color:var(--text-muted);">We'll get back to you within 1–2 business days.</p></div>
+        <div id="contactFormFields">
+          <div class="form-group"><label>Full Name *</label><input type="text" id="cName" placeholder="Your name"></div>
+          <div class="form-group"><label>Email Address *</label><input type="email" id="cEmail" placeholder="your@email.com"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" id="cPhone" placeholder="(02) 1234 5678"></div>
+          <div class="form-group"><label>Subject *</label><select id="cSubject"><option value="">Select a subject…</option><option>Workshop Enquiry</option><option>Café & Menu</option><option>Community Garden</option><option>Green Points Program</option><option>Volunteering</option><option>General Enquiry</option></select></div>
+          <div class="form-group"><label>Message *</label><textarea id="cMessage" placeholder="Tell us how we can help…"></textarea></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="submitContact()">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const n=document.getElementById('nav-'+id);if(n)n.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(initFadeUps,150);
+  if(id==='home')startCounters();
+}
+function toggleDark(){
+  const h=document.documentElement,d=h.getAttribute('data-theme')==='dark';
+  h.setAttribute('data-theme',d?'light':'dark');
+  document.getElementById('darkBtn').textContent=d?'🌙':'☀️';
+  localStorage.setItem('theme',d?'light':'dark');
+}
+(function(){const s=localStorage.getItem('theme');if(s==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('darkBtn').textContent='☀️';}})();
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+window.addEventListener('scroll',()=>{
+  document.getElementById('back-top').classList.toggle('visible',window.scrollY>300);
+  initFadeUps();
+});
+function initFadeUps(){document.querySelectorAll('.fade-up').forEach(el=>{if(el.getBoundingClientRect().top<window.innerHeight-50)el.classList.add('in');});}
+setTimeout(initFadeUps,200);
+function animateCounter(el,target,suffix){
+  let v=0;const d=1800,s=16,inc=target/(d/s);
+  const t=setInterval(()=>{v=Math.min(v+inc,target);el.textContent=(target%1!==0?v.toFixed(1):Math.floor(v))+suffix;if(v>=target)clearInterval(t);},s);
+}
+function startCounters(){
+  setTimeout(()=>{
+    animateCounter(document.getElementById('cnt1'),500,'+');
+    animateCounter(document.getElementById('cnt2'),200,'+');
+    animateCounter(document.getElementById('cnt3'),50,'+');
+    animateCounter(document.getElementById('cnt4'),4.8,'★');
+  },400);
+}
+startCounters();
+let selWS=null,selDate=null,selTime=null;
+function selectWorkshop(el,name,price,dur,level){
+  document.querySelectorAll('.ws-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');selWS={name,price,dur,level};
+  const b=document.getElementById('step1Next');b.disabled=false;b.style.opacity='1';
+}
+function selectDate(el,date){
+  document.querySelectorAll('.cal-day.selected').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');selDate=date;checkStep2();
+}
+function selectTime(el,time){
+  document.querySelectorAll('.time-slot.selected').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');selTime=time;checkStep2();
+}
+function checkStep2(){const b=document.getElementById('step2Next'),ok=selDate&&selTime;b.disabled=!ok;b.style.opacity=ok?'1':'.5';}
+function checkStep3(){
+  const ok=document.getElementById('bName').value&&document.getElementById('bEmail').value&&document.getElementById('bAttendees').value;
+  const b=document.getElementById('step3Next');b.disabled=!ok;b.style.opacity=ok?'1':'.5';
+}
+function checkStep4(){const b=document.getElementById('step4Next'),ok=document.getElementById('bTerms').checked;b.disabled=!ok;b.style.opacity=ok?'1':'.5';}
+function goStep(n){
+  for(let i=1;i<=4;i++){
+    const el=document.getElementById('bStep'+i);if(el)el.style.display=i===n?'block':'none';
+    const st=document.getElementById('step'+i);if(st)st.classList.toggle('active',i===n);
+  }
+  if(n===4)buildSummary();
+}
+function buildSummary(){
+  const name=document.getElementById('bName').value,email=document.getElementById('bEmail').value,att=document.getElementById('bAttendees').value;
+  document.getElementById('bookingSummary').innerHTML=`<div class="summary-row"><span>Workshop</span><span>${selWS.name}</span></div><div class="summary-row"><span>Date</span><span>${selDate}</span></div><div class="summary-row"><span>Time</span><span>${selTime}</span></div><div class="summary-row"><span>Duration</span><span>${selWS.dur}</span></div><div class="summary-row"><span>Attendees</span><span>${att}</span></div><div class="summary-row"><span>Name</span><span>${name}</span></div><div class="summary-row"><span>Email</span><span>${email}</span></div><div class="summary-row"><span>Total</span><span>${selWS.price}</span></div>`;
+}
+function confirmBooking(){document.getElementById('bookingForm').style.display='none';document.getElementById('bookingSuccess').style.display='block';}
+function filterGallery(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item=>item.style.display=(cat==='all'||item.dataset.cat===cat)?'block':'none');
+}
+function openLightbox(src,cap){
+  document.getElementById('lightboxImg').src=src;
+  document.getElementById('lightboxCaption').textContent=cap;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+function submitContact(){
+  if(!document.getElementById('cName').value||!document.getElementById('cEmail').value||!document.getElementById('cSubject').value||!document.getElementById('cMessage').value){alert('Please fill in all required fields.');return;}
+  document.getElementById('contactFormFields').style.display='none';
+  document.getElementById('contactSuccess').style.display='block';
+}
+function subscribeNewsletter(){
+  const i=document.querySelector('.newsletter-row input');
+  if(!i.value){alert('Please enter your email address.');return;}
+  i.value='';i.placeholder='✅ Subscribed! Thank you.';
+}
+</script>
+</body>
+</html>
